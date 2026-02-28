@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Violation Lookup</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        .error { color: red; }
+        .lookup-form { margin: 20px 0; }
+        input[type="text"] { padding: 10px; width: 300px; }
+        button { padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Traffic Violation Lookup Guide</h1>
+    <p>Enter your traffic violation number to retrieve details.</p>
+    <div class="lookup-form">
+        <input type="text" id="violationNumber" placeholder="Enter Violation Number" aria-label="Violation Number">
+        <button id="lookupButton">Lookup</button>
+        <p class="error" id="errorMessage"></p>
+    </div>
+    <div id="results"></div>
+
+    <script>
+        document.getElementById('lookupButton').addEventListener('click', function() {
+            const violationNumber = document.getElementById('violationNumber').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const resultsDiv = document.getElementById('results');
+            
+            errorMessage.textContent = '';
+            resultsDiv.innerHTML = '';
+
+            if (!violationNumber) {
+                errorMessage.textContent = 'Please enter a violation number.';
+                return;
+            }
+
+            // Simulated fetching of violation data.
+            fetch(`/api/violations/${violationNumber}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Violation not found.');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    resultsDiv.innerHTML = `<h2>Violation Details:</h2><p>${data.details}</p>`;
+                })
+                .catch(error => {
+                    errorMessage.textContent = error.message;
+                });
+        });
+    </script>
+</body>
+</html>
